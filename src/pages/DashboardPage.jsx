@@ -12,8 +12,9 @@ import {
   LogOut,
   Plus,
 } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 
-export default function DashboardPage({ session }) {
+export default function DashboardPage({ session, isDark, onToggleTheme }) {
   const [links, setLinks] = useState([]);
   const [dailyClicks, setDailyClicks] = useState([]);
   const [originalUrl, setOriginalUrl] = useState('');
@@ -82,7 +83,7 @@ export default function DashboardPage({ session }) {
       return;
     }
 
-    const slug = customSlug.trim().toLowerCase() || nanoid(6);
+    const slug = customSlug.trim().toLowerCase() || nanoid(6).toLowerCase();
     if (!/^[a-z0-9-_]{3,30}$/.test(slug)) {
       setError('Custom alias must be 3–30 characters (letters, numbers, - or _)');
       setCreating(false);
@@ -147,6 +148,7 @@ export default function DashboardPage({ session }) {
             <span>SnapLink Analytics</span>
           </div>
           <div className="flex items-center gap-4">
+            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             <span className="text-xs text-slate-500 hidden sm:inline">
               {session.user.email}
             </span>

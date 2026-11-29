@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-slate-50: #0b1120;
+  --color-slate-100: #111b2e;
+  --color-slate-200: #263449;
+  --color-slate-300: #3a4a61;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #a9b5c7;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #d6deea;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f8fafc;
+  --color-emerald-50: #052e25;
+  --color-emerald-700: #6ee7b7;
+  --color-rose-50: #3b111c;
+  --color-rose-600: #fda4af;
+  --color-amber-600: #fbbf24;
+}
+
+.dark [class~="bg-white"] {
+  background-color: #172235;
+}
+
+::view-transition-group(root) {
+  animation-duration: 700ms;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-transition-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y));
+}
+
+@keyframes theme-transition-reveal {
+  to {
+    clip-path: circle(150vmax at var(--theme-origin-x) var(--theme-origin-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) {
+    animation-duration: 1ms;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}

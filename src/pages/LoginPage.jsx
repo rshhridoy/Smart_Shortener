@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Link2, Sparkles } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 
-export default function LoginPage() {
+export default function LoginPage({ isDark, onToggleTheme }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
@@ -40,7 +41,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4">
+    <div className="relative min-h-screen bg-slate-50 flex flex-col justify-center items-center px-4">
+      <ThemeToggle
+        isDark={isDark}
+        onToggle={onToggleTheme}
+        className="absolute top-4 right-4"
+      />
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
         <div className="flex items-center gap-2 text-indigo-600 font-bold text-xl mb-2">
           <Link2 className="w-6 h-6" />
