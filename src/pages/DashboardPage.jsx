@@ -9,12 +9,11 @@ import {
   Power,
   BarChart3,
   ExternalLink,
-  LogOut,
   Plus,
 } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
 
-export default function DashboardPage({ session, isDark, onToggleTheme }) {
+export default function DashboardPage({ isDark, onToggleTheme }) {
   const [links, setLinks] = useState([]);
   const [dailyClicks, setDailyClicks] = useState([]);
   const [originalUrl, setOriginalUrl] = useState('');
@@ -31,10 +30,14 @@ export default function DashboardPage({ session, isDark, onToggleTheme }) {
   }, []);
 
   async function fetchDashboardData() {
-    const { data: linksData } = await supabase
+    const { data: linksData, error: linksError } = await supabase
       .from('links')
       .select('*')
       .order('created_at', { ascending: false });
+
+    if (linksError) {
+      setError(linksError.message);
+    }
 
     const userLinks = linksData || [];
     setLinks(userLinks);
@@ -91,7 +94,6 @@ export default function DashboardPage({ session, isDark, onToggleTheme }) {
     }
 
     const { error: insertError } = await supabase.from('links').insert({
-      user_id: session.user.id,
       original_url: originalUrl.trim(),
       slug,
       title: title.trim() || originalUrl.trim(),
@@ -149,16 +151,6 @@ export default function DashboardPage({ session, isDark, onToggleTheme }) {
           </div>
           <div className="flex items-center gap-4">
             <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
-            <span className="text-xs text-slate-500 hidden sm:inline">
-              {session.user.email}
-            </span>
-            <button
-              onClick={() => supabase.auth.signOut()}
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-rose-600 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </button>
           </div>
         </div>
       </header>
